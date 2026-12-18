@@ -4,6 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#181818" />
+  <script>
+    (() => {
+      const url = new URL(location.href);
+      if (url.searchParams.get('lang') === 'pt-BR') return;
+      let language;
+      try { language = localStorage.getItem('site-language'); } catch {}
+      if (!['en', 'pt-BR'].includes(language)) {
+        const locales = navigator.languages?.length ? navigator.languages : [navigator.language];
+        language = locales.map(locale => locale?.toLowerCase().split('-')[0])
+          .find(code => code === 'pt' || code === 'en');
+      }
+      if (language === 'en') location.replace(new URL('en/' + url.search + url.hash, url));
+    })();
+  </script>
   <title>Gustavo Tinoco · Staff Engineer, IA e sistemas distribuídos</title>
   <meta name="description" content="Gustavo Tinoco, Staff Engineer e professor na UFGD. Mais de 10 anos em engenharia de software, arquitetura, sistemas distribuídos e liderança técnica. Dourados, MS." />
   <meta property="og:type" content="website" />
@@ -17,6 +31,9 @@
   <meta property="og:image:alt" content="Gustavo Tinoco — Staff Engineer, AI & Software Engineering, Sistemas Distribuídos" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" hreflang="pt-BR" href="https://tinoco.dev/?lang=pt-BR" />
+  <link rel="alternate" hreflang="en" href="https://tinoco.dev/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://tinoco.dev/" />
   <link rel="canonical" href="https://tinoco.dev/" />
   <link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="assets/site.css" />
@@ -80,7 +97,8 @@
   <header class="site-header">
     <nav class="nav-shell" aria-label="Navegação principal">
       <a href="#hero" class="nav-logo" aria-label="Gustavo Tinoco, início">gt<span aria-hidden="true">.</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"></span></button>
+      <a class="language-link" href="en/" lang="en" hreflang="en">English</a>
+      <button class="menu-toggle" data-close-label="Fechar" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"></span></button>
       <ul class="nav-links" id="nav-links">
         <li><a href="#about">Sobre</a></li>
         <li><a href="#experience">Trajetória</a></li>

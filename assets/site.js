@@ -7,11 +7,17 @@ const main = document.querySelector('main');
 const footer = document.querySelector('footer');
 const mobile = window.matchMedia('(max-width: 767px)');
 
+const languageLink = document.querySelector('.language-link');
+languageLink.addEventListener('click', () => {
+  try { localStorage.setItem('site-language', languageLink.hreflang); } catch {}
+  languageLink.hash = location.hash;
+});
+
 function setMenu(open, restoreFocus = false) {
   const isOpen = open && mobile.matches;
   document.body.classList.toggle('menu-open', isOpen);
   menuButton.setAttribute('aria-expanded', String(isOpen));
-  menuLabel.textContent = isOpen ? 'Fechar' : 'Menu';
+  menuLabel.textContent = isOpen ? menuButton.dataset.closeLabel : 'Menu';
   main.inert = isOpen;
   footer.inert = isOpen;
   if (restoreFocus) menuButton.focus();

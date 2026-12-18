@@ -227,3 +227,5 @@ address { font-style: normal; }
   .contact-links { display: flex; flex-wrap: wrap; gap: 24px; }
   .contact-link { border: 0; padding: 0; }
 }
+
+.language-link { margin-left: auto; padding: 8px; font-size: 14px; line-height: 20px; text-decoration: underline; text-underline-offset: 4px; }
